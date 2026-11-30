@@ -18,6 +18,7 @@ Feature: Parameterization scenarios
       |Pineapple|
       |Mango|
       Then print the list
+      And print the fruit qty
 
       #Passing Data table as argument
   @Regression @Smoke
