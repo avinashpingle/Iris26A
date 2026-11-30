@@ -1,0 +1,1 @@
+{"uuid":"8b99e517-ef24-455b-aa9d-5282e43d2059","children":["9cff7f43-171b-4ffc-93a4-a05547bb0699"],"befores":[{"name":"com.skillio.base.Setup.setup()","status":"passed","statusDetails":{"known":false,"muted":false,"flaky":false},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1795937332706,"stop":1795937332706}],"afters":[]}
