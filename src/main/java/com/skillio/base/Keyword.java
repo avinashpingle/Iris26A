@@ -8,10 +8,13 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.AbstractDriverOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.safari.SafariOptions;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -38,11 +41,17 @@ public class Keyword {
 
     public static RemoteWebDriver openBrowser(String browserName) {
         if (Config.isOnGrid()){
-
-            FirefoxOptions options = new FirefoxOptions();
+            AbstractDriverOptions option=null;
+            if(browserName.equalsIgnoreCase("chrome")){
+                option = new ChromeOptions();
+            }else if(browserName.equalsIgnoreCase("firefox")){
+                option = new FirefoxOptions();
+            }else if(browserName.equalsIgnoreCase("safari")){
+                option = new SafariOptions();
+            }
 
             try {
-                driver = new RemoteWebDriver(new URL("http://192.168.1.4:4444"),options); //url of hub
+                driver = new RemoteWebDriver(new URL("http://192.168.1.4:4444"),option); //url of hub
                 System.out.println("Launching tests on grid");
             } catch (MalformedURLException e) {
                 throw new RuntimeException(e);
