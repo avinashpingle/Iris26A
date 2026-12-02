@@ -1,5 +1,6 @@
 package com.skillio.base;
 
+import com.skillio.com.skillio.utils.Config;
 import com.skillio.com.skillio.utils.WaitFor;
 import com.skillio.exceptions.NoSuchBrowserError;
 import com.skillio.exceptions.NoSuchLocatorException;
@@ -8,9 +9,13 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.safari.SafariDriver;
 
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.rmi.Remote;
 import java.util.Arrays;
 
 public class Keyword {
@@ -32,16 +37,28 @@ public class Keyword {
 
 
     public static RemoteWebDriver openBrowser(String browserName) {
-        if (browserName.equalsIgnoreCase("chrome")) {
-            driver = new ChromeDriver();
-        } else if (browserName.equalsIgnoreCase("Firefox")) {
-            driver = new FirefoxDriver();
-        }else if (browserName.equalsIgnoreCase("Safari")) {
-            driver = new SafariDriver();
-        }else {
-            throw new NoSuchBrowserError(browserName);
-        }
+        if (Config.isOnGrid()){
 
+            FirefoxOptions options = new FirefoxOptions();
+
+            try {
+                driver = new RemoteWebDriver(new URL("http://192.168.1.4:4444"),options); //url of hub
+                System.out.println("Launching tests on grid");
+            } catch (MalformedURLException e) {
+                throw new RuntimeException(e);
+            }
+        }else {
+
+            if (browserName.equalsIgnoreCase("chrome")) {
+                driver = new ChromeDriver();
+            } else if (browserName.equalsIgnoreCase("Firefox")) {
+                driver = new FirefoxDriver();
+            } else if (browserName.equalsIgnoreCase("Safari")) {
+                driver = new SafariDriver();
+            } else {
+                throw new NoSuchBrowserError(browserName);
+            }
+        }
         System.out.println(browserName+" is launched successfully");
         driverLocal.set(driver);
         return getDriver();

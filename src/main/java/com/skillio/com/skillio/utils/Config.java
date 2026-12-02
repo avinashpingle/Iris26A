@@ -28,4 +28,12 @@ public class Config {
         System.out.println("Url is not provided. Opening default QA env url ");
         return prop.getValue(baseDir+filePath,"qa.url");
     }
+
+    public static boolean isOnGrid(){
+        boolean b =  Boolean.parseBoolean(prop.getValue(baseDir+filePath,"isOnGrid"));
+        System.out.println("Value ========> "+b);
+
+        return Boolean.parseBoolean(prop.getValue(baseDir+filePath,"isOnGrid"));
+    }
 }
+
